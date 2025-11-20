@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo noupdate="1">
+    <record id="iso_qms_document_stage_draft" model="iso.qms.document.stage">
+        <field name="name">Draft</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="iso_qms_document_stage_in_review" model="iso.qms.document.stage">
+        <field name="name">In Review</field>
+        <field name="sequence">2</field>
+    </record>
+
+    <record id="iso_qms_document_stage_approved" model="iso.qms.document.stage">
+        <field name="name">Approved</field>
+        <field name="sequence">3</field>
+    </record>
+
+    <record id="iso_qms_document_stage_superseded" model="iso.qms.document.stage">
+        <field name="name">Superseded</field>
+        <field name="sequence">4</field>
+    </record>
+</odoo>
+

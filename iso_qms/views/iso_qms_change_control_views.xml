@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="iso_qms_change_control_tree" model="ir.ui.view">
+        <field name="name">iso.qms.change.control.tree</field>
+        <field name="model">iso.qms.change.control</field>
+        <field name="priority" eval="8" />
+        <field name="arch" type="xml">
+            <tree string="Change Controls">
+                <field name="sequence" widget="handle"/>
+                <field name="name" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="iso_qms_change_control_form" model="ir.ui.view">
+        <field name="name">iso.qms.change.control.form</field>
+        <field name="model">iso.qms.change.control</field>
+        <field name="arch" type="xml">
+            <form string="QMS Change Control">
+                <header>
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" text="Archived" bg_color="bg-danger" invisible="active == True"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="active" invisible="1"/>
+                        <field name="activity_user_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="change_created_by_id" readonly="1"/>
+                            <field name="requestor_department_id"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="document_type" />
+                            <field name="previous_revision"/>
+                            <field name="revision_after_change"/>
+                            <field name="approval"/>
+                            <field name="approval_date" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="affected_department_ids"/>
+                    </group>
+                    <notebook>
+                        <page string="Change Control">
+                            <group>
+                                <group>
+                                    
+                                </group>
+                            </group>
+                            <group>
+                                <field name="description_of_change" colspan="2"/>
+                                <field name="reason_for_change" colspan="2"/>
+                            </group>
+                        </page>
+                        <page string="Document">
+                            <field name="draft_document_file" filename="name" widget="pdf_viewer"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="iso_qms_change_control_kanban" model="ir.ui.view">
+        <field name="name">iso.qms.change.control.kanban</field>
+        <field name="model">iso.qms.change.control</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id" default_order="sequence asc, id desc">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="o_kanban_record oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="o_kanban_record_details">
+                                <div class="o_kanban_record_top" name="studio_auto_kanban_top">
+                                    <div class="o_kanban_record_headings" name="studio_auto_kanban_headings">
+                                        <strong class="o_kanban_record_title" name="studio_auto_kanban_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_dropdown_kanban dropdown">
+                                        <a role="button" class="dropdown-toggle o-no-caret btn" data-toggle="dropdown" data-display="static" href="#" aria-label="Dropdown Menu" title="Dropdown Menu">
+                                            <span class="fa fa-ellipsis-v"/>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body" name="studio_auto_kanban_body">
+                                    <div><strong>Approval Date:</strong> <field name="approval_date"/></div>
+                                </div>
+                                <div class="o_kanban_record_bottom" name="studio_auto_kanban_bottom">
+                                    <div class="oe_kanban_bottom_left" name="studio_auto_kanban_bottom_left"/>
+                                    <div class="oe_kanban_bottom_right" name="studio_auto_kanban_bottom_right">
+                                        <t t-set="unassigned">
+                                            <t t-esc="_t('Unassigned')"/>
+                                        </t>
+                                        <img t-att-src="kanban_image('res.users', 'avatar_128', record.user_id.raw_value)" t-att-title="record.user_id.value" t-att-alt="record.user_id.value" class="oe_kanban_avatar o_image_24_cover float-right"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="iso_qms_change_control_action">
+        <field name="name">Change Control</field>
+        <field name="res_model">iso.qms.change.control</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Create a new change control record.
+            </p>
+        </field>
+    </record>
+
+    <record id="seq_iso_qms_change_control" model="ir.sequence">
+        <field name="name">Change Control</field>
+        <field name="code">iso.qms.change.control</field>
+        <field name="implementation">standard</field>
+        <field name="prefix">CC</field>
+        <field name="padding">4</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

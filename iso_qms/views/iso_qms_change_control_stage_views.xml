@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="iso_qms_change_control_stage_tree" model="ir.ui.view">
+        <field name="name">iso.qms.change.control.stage.tree</field>
+        <field name="model">iso.qms.change.control.stage</field>
+        <field name="priority" eval="8" />
+        <field name="arch" type="xml">
+            <tree string="QMS Change Control Stages" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name" />
+            </tree>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="iso_qms_change_control_stage_action">
+        <field name="name">Change Control Stages</field>
+        <field name="res_model">iso.qms.change.control.stage</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">Create a new change control stage.
+            </p>
+        </field>
+    </record>
+</odoo>

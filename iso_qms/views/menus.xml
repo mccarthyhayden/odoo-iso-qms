@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<odoo>
+    <menuitem
+        id="menu_iso_qms_root"
+        name="QMS"
+        sequence="90"
+        web_icon="iso_qms,static/description/menu_icon.png">
+
+        <menuitem
+            id="menu_iso_qms_document"
+            name="Documents"
+            action="iso_qms.iso_qms_document_action"
+            sequence="5"/>
+
+        <menuitem
+            id="menu_iso_qms_change_control"
+            name="Change Control"
+            action="iso_qms.iso_qms_change_control_action"
+            sequence="10"/>
+
+        <menuitem
+            id="helpdesk_menu_config"
+            name="Configuration"
+            sequence="100">
+
+            <menuitem
+                id="menu_iso_qms_document_stage"
+                name="Document Stages"
+                action="iso_qms.iso_qms_document_stage_action"
+                sequence="0"
+            />
+
+            <menuitem
+                id="menu_iso_qms_change_control_stage"
+                name="Change Control Stages"
+                action="iso_qms.iso_qms_change_control_stage_action"
+                sequence="0"
+            />
+
+        </menuitem>
+    </menuitem>
+</odoo>

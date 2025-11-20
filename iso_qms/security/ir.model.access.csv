@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_iso_qms_document,Administration / Access Rights,model_iso_qms_document,,1,1,1,1
+access_iso_qms_document_stage,Administration / Access Rights,model_iso_qms_document_stage,,1,1,1,1
+access_iso_qms_change_control,Administration / Access Rights,model_iso_qms_change_control,,1,1,1,1
+access_iso_qms_change_control_stage,Administration / Access Rights,model_iso_qms_change_control_stage,,1,1,1,1
